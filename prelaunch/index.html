@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="deep_space">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Round Table</title>
+  <meta name="description" content="One table. Boundless sovereign intelligence. The consensus of intelligent agents and systems, self-improving, and always remembering everything, like a computer should.">
+  <meta name="theme-color" content="#0B0B0C">
+  <link rel="canonical" href="https://drt.onl/">
+  <meta property="og:title" content="Digital Round Table">
+  <meta property="og:description" content="One table. Boundless sovereign intelligence. The consensus of intelligent agents and systems, self-improving, and always remembering everything, like a computer should.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://drt.onl/">
+  <meta property="og:site_name" content="Digital Round Table">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Digital Round Table">
+  <meta name="twitter:description" content="One table. Boundless sovereign intelligence. The consensus of intelligent agents and systems, self-improving, and always remembering everything, like a computer should.">
+  <link rel="icon" href="./prelaunch/media/crest.png">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./prelaunch/kortx.css?v=5">
+  <style>
+    /* BC Paramedics thank-you + Learn to Program (drt.onl only). Uses the site's own theme variables. */
+    .bcp-section, .learn-section { position: relative; z-index: 1; }
+    .bcp-section { background: rgba(0,0,0,0.25); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .bcp-inner, .learn-inner { max-width: 1400px; margin: 0 auto; padding: 6.5rem 4rem; }
+    .bcp-section .section-header, .learn-section .section-header { margin-bottom: 3.2rem; }
+    .bcp-tribute {
+      display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 3rem; align-items: center;
+      background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 24px;
+      padding: 2.8rem; backdrop-filter: var(--glass-blur);
+    }
+    .bcp-insignia { display: flex; flex-direction: column; gap: 1.1rem; align-items: center; }
+    .bcp-plate {
+      display: block; width: 100%; background: #F7F7F5; border-radius: 18px; padding: 1.3rem 1.5rem;
+      border: 1px solid rgba(201, 168, 76, 0.35); box-shadow: 0 18px 44px rgba(0,0,0,0.35);
+    }
+    .bcp-plate img { display: block; width: 100%; height: auto; }
+    .bcp-plate-bcehs { padding: 1rem 1.5rem; }
+    .bcp-plate-bcehs img { width: 88%; margin: 0 auto; }
+    .bcp-thanks h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 800; letter-spacing: -0.5px; color: var(--text-primary); margin-bottom: 1rem; }
+    .bcp-thanks p { font-size: 1.12rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500; }
+    .bcp-thanks p strong { color: var(--gold); font-weight: 800; }
+    .bcp-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.6rem; }
+    .bcp-disclaimer { margin-top: 1.6rem; font-size: 0.86rem; color: var(--text-muted); font-weight: 500; line-height: 1.6; }
+    .learn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .learn-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 24px; padding: 2.5rem; backdrop-filter: var(--glass-blur); transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease; }
+    .learn-card:hover { transform: translateY(-8px); border-color: var(--border-card); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .learn-card .learn-kicker { display: inline-block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem; }
+    .learn-card h3 { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.8rem; }
+    .learn-card p { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.75; font-weight: 500; margin-bottom: 1rem; }
+    .learn-card ul { list-style: none; display: grid; gap: 0.65rem; }
+    .learn-card li { position: relative; padding-left: 1.5rem; color: var(--text-secondary); line-height: 1.65; font-weight: 500; }
+    .learn-card li::before { content: ">"; position: absolute; left: 0; color: var(--gold); font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; }
+    .learn-card li strong { color: var(--text-primary); }
+    .learn-card a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border-card); }
+    .learn-card a:hover { color: var(--gold-bright); border-bottom-color: var(--gold); }
+    .learn-path { margin-top: 1.5rem; }
+    .learn-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.2rem; }
+    .learn-steps li { counter-increment: step; border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.2rem 1.2rem 1.2rem 1.2rem; background: rgba(20,20,22,0.6); color: var(--text-secondary); line-height: 1.6; font-weight: 500; }
+    .learn-steps li::before { content: "0" counter(step); display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--gold); font-weight: 600; margin-bottom: 0.4rem; }
+    .learn-steps li strong { display: block; color: var(--text-primary); margin-bottom: 0.25rem; }
+    .learn-invite { margin-top: 2.5rem; text-align: center; }
+    .learn-invite p { max-width: 820px; margin: 0 auto 1.4rem; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.8; font-weight: 500; }
+    .learn-invite .btn-group { justify-content: center; }
+    @media (max-width: 1000px) { .learn-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) {
+      .bcp-inner, .learn-inner { padding: 4.5rem 1.5rem; }
+      .bcp-tribute { grid-template-columns: 1fr; gap: 2rem; padding: 1.8rem; }
+      .bcp-insignia { max-width: 440px; margin: 0 auto; width: 100%; }
+      .learn-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) { .learn-steps { grid-template-columns: 1fr; } .learn-card { padding: 1.8rem; } }
+  </style>
+  <script>window.TC_THEME_HOLD = true;</script>
+  <script src="./prelaunch/theme-core.js"></script>
+</head>
+<body data-gate="nx-prelaunch-2026" data-default-theme="deep_space" data-site-name="Digital Round Table" data-site-host="drt.onl">
+  <div id="boot" class="boot">
+    <div class="term" role="dialog" aria-labelledby="boot-title">
+      <p id="boot-title" class="term-kicker">KoRTos</p>
+      <pre id="boot-log" aria-live="polite"></pre>
+      <button type="button" class="btn btn-primary" id="boot-enter">Enter</button>
+    </div>
+  </div>
+  <noscript><style>#boot{display:none}</style></noscript>
+  <canvas id="matrixCanvas"></canvas>
+  <div class="scanlines"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <nav id="mainNav">
+    <a class="logo" href="#about"><img src="./prelaunch/media/crest.png" alt="" width="42" height="42"> Digital Round Table</a>
+    <div class="nav-links">
+      <a href="#about">This site</a>
+      <a href="#together">The project</a>
+      <a href="#bc-paramedics">BC Paramedics</a>
+      <a href="#signup" class="nav-portal-btn">Reserve a place</a>
+      <label class="theme-pick">Theme <select id="theme-pick" aria-label="Theme"></select></label>
+    </div>
+  </nav>
+  <main>
+    <div class="hero" id="about">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="badge-dot"></span> drt.onl</div>
+        <h1 id="arrival-title">One Table. Boundless Sovereign Intelligence.</h1>
+        <p>The consensus of intelligent agents and systems, self-improving, and always remembering everything, like a computer should.</p>
+        <div class="direct-answer">
+          <h2>Digital Round Table</h2>
+          <p class="answer-lead">Peer-to-peer agentic mesh. Autonomous swarm. Unified doctrine.</p>
+          <ul class="answer-facts"><li>Launch date to be determined.</li></ul>
+        </div>
+        <div class="build-banner">Launch date to be determined.</div>
+        <div class="clock" role="timer" aria-live="polite">
+          <div class="cell"><b id="c-days">--</b><span>DAYS</span></div>
+          <div class="cell"><b id="c-hours">--</b><span>HOURS</span></div>
+          <div class="cell"><b id="c-mins">--</b><span>MINUTES</span></div>
+          <div class="cell"><b id="c-secs">--</b><span>SECONDS</span></div>
+        </div>
+        <p id="clock-note" class="legal-note">Launch date to be determined. You can reserve a place now.</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#signup">Reserve a place</a>
+          <a class="btn btn-ghost" href="mailto:support@kortx.ca">Email support</a>
+        </div>
+      </div>
+    </div>
+    <section class="bcp-section" id="bc-paramedics" aria-labelledby="bcp-title">
+      <div class="bcp-inner">
+        <div class="section-header">
+          <span class="section-eyebrow">With gratitude</span>
+          <h2 class="section-title" id="bcp-title">Thank You, BC Paramedics</h2>
+          <p class="section-sub">To every paramedic, dispatcher, and emergency responder in British Columbia: thank you for showing up when it matters most.</p>
+        </div>
+        <div class="bcp-tribute">
+          <div class="bcp-insignia">
+            <a class="bcp-plate" href="https://www.apbc.ca/" rel="noopener"><img src="./assets/apbc-logo.png" alt="Ambulance Paramedics of British Columbia, CUPE 873, logo with the Star of Life insignia" width="655" height="170"></a>
+            <a class="bcp-plate bcp-plate-bcehs" href="https://www.bcehs.ca/" rel="noopener"><img src="./assets/bcehs-logo.png" alt="BC Emergency Health Services logo" width="567" height="128"></a>
+          </div>
+          <div class="bcp-thanks">
+            <h3>You show up when it matters most.</h3>
+            <p>Through long nights, remote roads, overdoses, crashes, cardiac arrests, and every call in between, BC paramedics bring skill, calm, and compassion to people on the worst days of their lives. <strong>Thank you</strong> for the care you give our families, our neighbours, and our communities across this province.</p>
+            <p>This page is a small, sincere thank-you from Mike and the Knights of the Round Table, and an open door to any paramedic who is curious about computers, code, and building things.</p>
+            <div class="bcp-links">
+              <a class="btn btn-primary" href="https://www.bcehs.ca/" rel="noopener">BC Emergency Health Services</a>
+              <a class="btn btn-ghost" href="https://www.apbc.ca/" rel="noopener">Ambulance Paramedics of BC</a>
+              <a class="btn btn-ghost" href="#learn-to-program">Learn to program</a>
+            </div>
+            <p class="bcp-disclaimer">Community thank-you tribute &mdash; not an official BCEHS/APBC site. The insignia and logos belong to their respective organizations and are shown here with respect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section learn-section" id="learn-to-program" aria-labelledby="learn-title">
+      <div class="learn-inner">
+        <div class="section-header">
+          <span class="section-eyebrow">For paramedics, and anyone starting out</span>
+          <h2 class="section-title" id="learn-title">Learn to Program: Hand Coding &amp; Agentic Programming</h2>
+          <p class="section-sub">Paramedics already think in protocols, checklists, and calm troubleshooting under pressure. That mindset carries straight into programming. Here is where to start, whether you want to write every line yourself or work alongside AI coding agents.</p>
+        </div>
+        <div class="learn-grid">
+          <article class="learn-card">
+            <span class="learn-kicker">// actual hand coding</span>
+            <h3>Actual Hand Coding</h3>
+            <p>Fundamentals first. Reading and writing real code yourself is how you truly understand what the machine is doing.</p>
+            <ul>
+              <li><strong>Python:</strong> a friendly first language for scripts, data, and automation.</li>
+              <li><strong>JavaScript, HTML &amp; CSS:</strong> build and style real web pages you can open in any browser.</li>
+              <li><strong>Git:</strong> save your work in steps, undo mistakes, and collaborate safely.</li>
+              <li><strong>Linux &amp; the command line:</strong> learn to talk to the computer directly.</li>
+              <li><strong>Debugging, step by step:</strong> read errors, form a hypothesis, test it, and fix the cause, not just the symptom.</li>
+            </ul>
+          </article>
+          <article class="learn-card">
+            <span class="learn-kicker">// agentic programming</span>
+            <h3>Agentic Programming</h3>
+            <p>AI coding agents can write code with you and for you. Used well, they help you build real tools faster without losing control of the craft.</p>
+            <ul>
+              <li><strong>Direct agents clearly:</strong> describe the goal, the constraints, and what "done" looks like.</li>
+              <li><strong>Review generated code critically:</strong> read it line by line and ask why each part is there.</li>
+              <li><strong>Verify outputs:</strong> run it, test it, and check edge cases before you trust it.</li>
+              <li><strong>Stay in command:</strong> hand-coding knowledge is what lets you judge, correct, and improve what an agent produces.</li>
+            </ul>
+          </article>
+        </div>
+        <article class="learn-card learn-path">
+          <span class="learn-kicker">// practical starting path</span>
+          <h3>A practical starting path</h3>
+          <ol class="learn-steps">
+            <li><strong>Start with Python</strong>The free <a href="https://docs.python.org/3/tutorial/" rel="noopener">Python tutorial</a> walks you through the basics.</li>
+            <li><strong>Learn how computers think</strong><a href="https://cs50.harvard.edu/x/" rel="noopener">Harvard CS50</a> is a free, well-loved introduction to computer science.</li>
+            <li><strong>Build for the web</strong><a href="https://www.theodinproject.com/" rel="noopener">The Odin Project</a> teaches HTML, CSS, JavaScript, and Git by building projects.</li>
+            <li><strong>Track your work with Git</strong><a href="https://git-scm.com/book/en/v2/Getting-Started-Git-Basics" rel="noopener">Git basics</a> from the free Pro Git book.</li>
+          </ol>
+        </article>
+        <div class="learn-invite">
+          <p>Want hands-on help? Sign up right here on drt.onl and tell us what you want to learn. Mike and KoRT are glad to help with mentorship, questions, and real projects, whether you are on shift, between calls, or just curious.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="#signup">Sign up for help and mentorship</a>
+            <a class="btn btn-ghost" href="mailto:support@kortx.ca?subject=Learning%20to%20program">Email us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section-dark" id="together">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Digital Round Table</h2>
+          <p class="section-sub">drt.onl</p>
+        </div>
+        <div class="apps-grid">
+<article class="app-card"><h3 class="app-title">Peer-to-peer agentic mesh</h3><p class="app-desc">The table.</p></article>
+<article class="app-card"><h3 class="app-title">Autonomous swarm</h3><p class="app-desc">The systems.</p></article>
+<article class="app-card"><h3 class="app-title">Unified doctrine</h3><p class="app-desc">One memory.</p></article>
+<article class="app-card"><h3 class="app-title">DRT.social</h3><p class="app-desc">drt.social</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="signup">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Reserve a place</h2>
+          <p class="section-sub">Choose what you want to hear about.</p>
+        </div>
+        <form id="signup-form" class="signup-form" action="/prelaunch/register.php" method="post">
+          <p>Free, or name a price from one Canadian dollar and pay with PayPal. A completed payment reserves the paid features of what you checked, for as long as we offer them.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="intent" value="free" checked> <strong>Free</strong><br>Your name, your email, and the projects you choose.</label>
+            <label class="choice"><input type="radio" name="intent" value="paid"> <strong>Reserve paid features</strong><br>Name your price. PayPal takes the payment.</label>
+          </div>
+          <label class="field" id="amount-field"><span>Your price in Canadian dollars</span><input id="amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="25.00"></label>
+          <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="180"></label>
+          <label class="field"><span>Phone, if you want a call</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+
+        <fieldset class="checks">
+          <legend>Hardware</legend>
+          <label><input type="checkbox" name="products[]" value="compuseful"> CompUseful</label>
+          <label><input type="checkbox" name="products[]" value="retechforge"> ReTechForge. Keep your hardware. Make it earn.</label>
+          <label><input type="checkbox" name="products[]" value="compusable"> CompUsable. Send the tech. We make it usable.</label>
+        </fieldset>
+        <fieldset class="checks">
+          <legend>Systems</legend>
+          <label><input type="checkbox" name="products[]" value="kortos"> KoRTos. One sovereign roof for computing and AI that stays yours.</label>
+          <label><input type="checkbox" name="products[]" value="windblows"> WindBlows</label>
+        </fieldset>
+        <fieldset class="checks">
+          <legend>The table</legend>
+          <label><input type="checkbox" name="products[]" value="kortx"> KoRTx. Digital sovereignty. Absolute control.</label>
+          <label><input type="checkbox" name="products[]" value="drt"> Digital Round Table. One table. Boundless sovereign intelligence.</label>
+          <label><input type="checkbox" name="products[]" value="social"> DRT.social</label>
+        </fieldset>
+        <fieldset class="checks">
+          <legend>Tools</legend>
+          <label><input type="checkbox" name="products[]" value="advocate"> Digital Advocate</label>
+          <label><input type="checkbox" name="products[]" value="dollars"> Digital Dollars</label>
+          <label><input type="checkbox" name="products[]" value="emh"> EMH</label>
+          <label><input type="checkbox" name="products[]" value="sixvivid"> SixVivid</label>
+          <label><input type="checkbox" name="products[]" value="games"> Games</label>
+          <label><input type="checkbox" name="products[]" value="wiki"> Wiki</label>
+          <label><input type="checkbox" name="products[]" value="export"> Export</label>
+          <label><input type="checkbox" name="products[]" value="sponsor"> Sponsor</label>
+        </fieldset>
+        <fieldset class="checks">
+          <legend>Workshop names</legend>
+          <label><input type="checkbox" name="products[]" value="gatekeeper"> Gatekeeper</label>
+          <label><input type="checkbox" name="products[]" value="lady"> Lady of the Lake</label>
+          <label><input type="checkbox" name="products[]" value="kort-code"> KoRT-Code</label>
+          <label><input type="checkbox" name="products[]" value="q"> Q</label>
+        </fieldset>
+
+          <fieldset class="checks">
+            <legend>If you want to do more than sign up</legend>
+            <label><input type="checkbox" name="involve[]" value="involved"> I want to help</label>
+            <label><input type="checkbox" name="involve[]" value="collaborate"> I want to work with you</label>
+            <label><input type="checkbox" name="involve[]" value="other"> Something else</label>
+          </fieldset>
+          <label class="field"><span>What should we know?</span><textarea name="feedback" maxlength="4000"></textarea></label>
+          <label class="field"><span>How you want to help</span><textarea name="involve_note" maxlength="4000"></textarea></label>
+          <p class="hp"><label>Leave this blank <input name="nx_hp" type="text" tabindex="-1" autocomplete="off"></label></p>
+          <p class="legal-note">We store this signup so we can answer you. PayPal handles the payment on PayPal's site. Read <a href="./prelaunch/privacy.html">what this form keeps</a>.</p>
+          <p id="form-error" class="error" role="alert"></p>
+          <button class="btn btn-primary" type="submit" id="submit-seat">Reserve my place</button>
+          <div id="paypal-slot"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./prelaunch/media/crest.png" alt="" width="64" height="64">
+        <p class="footer-tagline">Digital Round Table · drt.onl</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <span class="footer-col-title">Sites</span>
+<a href="https://kortx.ca/?view=prelaunch">KoRTx</a>
+<a href="https://drt.onl/?view=prelaunch" aria-current="page">Digital Round Table</a>
+<a href="https://drt.social/?view=prelaunch">DRT.social</a>
+<a href="https://retechforge.com/?view=prelaunch">ReTechForge</a>
+<a href="https://compusable.com/?view=prelaunch">CompUsable</a>
+<a href="https://compuseful.com/?view=prelaunch">CompUseful</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-col-title">Contact</span>
+          <a href="mailto:support@kortx.ca">Email support</a>
+          <a href="./prelaunch/privacy.html">Privacy</a>
+          <a href="#signup">Reserve a place</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-copy">Knights of the Round Table. Payments on this page are PayPal, in Canadian dollars. Call 911 for police, fire, or an ambulance.</p>
+  </footer>
+  <script src="./prelaunch/products.js"></script>
+  <script src="./prelaunch/prelaunch.js?v=5"></script>
+  <script src="./prelaunch/kortx-rain.js?v=5"></script>
+</body>
+</html>
